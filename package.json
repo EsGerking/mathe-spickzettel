@@ -1,0 +1,22 @@
+{
+  "name": "mathe-spickzettel",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/domain",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "typecheck": "tsc -p packages/domain && tsc -p apps/web --noEmit",
+    "test": "vitest run",
+    "check:arch": "node scripts/check-architecture.mjs",
+    "check": "npm run typecheck && npm test && npm run check:arch"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
