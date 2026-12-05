@@ -39,6 +39,8 @@ jobs:
       - run: tofu validate
       - name: Plan
         run: tofu plan -input=false -out=plan.tfplan
-      - name: Apply (nur auf main)
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      # Apply bei Push auf main oder von Hand (Run workflow), z. B. für den
+      # ersten Lauf aus dem PR-Branch, damit die Vorschau eine Site hat.
+      - name: Apply (main oder von Hand)
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         run: tofu apply -input=false -auto-approve plan.tfplan

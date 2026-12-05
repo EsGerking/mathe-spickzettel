@@ -35,9 +35,9 @@ Im Repo **Settings → Secrets and variables → Actions**:
 
 ## E. Erster Lauf
 
-1. **Actions → Infrastruktur → Run workflow** auf `main`. Das übernimmt das Firebase-Projekt und legt Web-App (falls nötig) und die Site `mathe-spickzettel` an.
+1. **Actions → Infrastruktur → Run workflow**, als Branch den PR-Branch wählen (vor dem ersten Merge gibt es den Workflow auf `main` noch nicht), sonst `main`. Das übernimmt das Firebase-Projekt und legt Web-App (falls nötig) und die Site `mathe-spickzettel` an.
 2. Ist die Site-ID schon vergeben, schlägt der Lauf fehl: dann in `firebase.json` und `infra/variables.tf` einen anderen Namen eintragen (per PR).
-3. Danach deployt jeder Push auf `main` nach https://mathe-spickzettel.web.app.
+3. Danach klappt auch die Vorschau im PR (Deploy-Lauf neu starten), und jeder Push auf `main` nach https://mathe-spickzettel.web.app.
 
 ## F. Branch-Schutz für main
 
