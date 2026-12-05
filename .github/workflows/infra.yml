@@ -39,8 +39,8 @@ jobs:
       - run: tofu validate
       - name: Plan
         run: tofu plan -input=false -out=plan.tfplan
-      # Apply bei Push auf main oder von Hand (Run workflow), z. B. für den
-      # ersten Lauf aus dem PR-Branch, damit die Vorschau eine Site hat.
-      - name: Apply (main oder von Hand)
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+      # Apply auf main, von Hand und bei PRs aus diesem Repo (Ein-Personen-Repo):
+      # so gibt es die Hosting-Site schon vor dem Merge und die Vorschau klappt.
+      - name: Apply
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         run: tofu apply -input=false -auto-approve plan.tfplan

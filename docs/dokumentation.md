@@ -31,7 +31,7 @@ Sterne, aktuelle Karte und Ansicht stehen im `localStorage` unter `mathe-spickze
 | `deploy.yml` | PR | Vorschaukanal `pr-<Nummer>`, läuft nach 7 Tagen ab, Link als PR-Kommentar |
 | `deploy.yml` | main | Live auf https://mathe-spickzettel.web.app |
 | `preview-cleanup.yml` | PR geschlossen | löscht den Vorschaukanal |
-| `infra.yml` | Änderungen in `infra/` | OpenTofu plan im PR, apply auf main |
+| `infra.yml` | Änderungen in `infra/` | OpenTofu plan und apply (PR aus dem Repo und main) |
 
 Benötigt: Secret `GCP_SA_KEY`, Variablen `FIREBASE_PROJECT_ID` und `TF_STATE_BUCKET`, optional `FIREBASE_WEB_APP_ID` (siehe einrichtung.md).
 
