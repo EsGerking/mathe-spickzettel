@@ -15,3 +15,9 @@ variable "site_id" {
   type        = string
   default     = "mathe-spickzettel"
 }
+
+variable "existing_web_app_id" {
+  description = "App-ID einer schon vorhandenen Firebase-Web-App (GitHub-Variable FIREBASE_WEB_APP_ID). Leer = neue Web-App anlegen."
+  type        = string
+  default     = ""
+}

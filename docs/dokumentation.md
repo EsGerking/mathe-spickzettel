@@ -33,4 +33,6 @@ Sterne, aktuelle Karte und Ansicht stehen im `localStorage` unter `mathe-spickze
 | `preview-cleanup.yml` | PR geschlossen | löscht den Vorschaukanal |
 | `infra.yml` | Änderungen in `infra/` | OpenTofu plan im PR, apply auf main |
 
-Benötigt: Secret `GCP_SA_KEY`, Variablen `FIREBASE_PROJECT_ID` und `TF_STATE_BUCKET` (siehe einrichtung.md).
+Benötigt: Secret `GCP_SA_KEY`, Variablen `FIREBASE_PROJECT_ID` und `TF_STATE_BUCKET`, optional `FIREBASE_WEB_APP_ID` (siehe einrichtung.md).
+
+Vorhandene Firebase-Ressourcen übernimmt `infra/imports.tf` per Import-Block, statt sie neu anzulegen.

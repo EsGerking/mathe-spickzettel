@@ -4,9 +4,13 @@ Diese Schritte haben keine API für den Agenten und werden einmal von Hand erled
 
 ## A. Google-Cloud- und Firebase-Projekt
 
-1. https://console.firebase.google.com öffnen, **Projekt hinzufügen**.
-2. Name `mathe-spickzettel`. Die vorgeschlagene **Projekt-ID** notieren (z. B. `mathe-spickzettel-a1b2c`).
-3. Google Analytics ausschalten, Projekt erstellen.
+Das Firebase-Projekt ist schon angelegt. Nichts neu anlegen, nur die Angaben holen:
+
+1. https://console.firebase.google.com öffnen, das Projekt wählen, **Projekteinstellungen**.
+2. Die **Projekt-ID** notieren (z. B. `mathe-spickzettel-a1b2c`).
+3. Steht unter **Meine Apps** schon eine Web-App, ihre **App-ID** notieren (Form `1:123…:web:abc…`).
+
+Die Pipeline übernimmt das vorhandene Projekt (`infra/imports.tf`). Ist die Projekt-ID genau `mathe-spickzettel`, wird auch die Standard-Site übernommen.
 
 ## B. Bucket für den Infrastruktur-Stand
 
@@ -27,10 +31,11 @@ Im Repo **Settings → Secrets and variables → Actions**:
 1. Reiter **Secrets**, **New repository secret**: Name `GCP_SA_KEY`, Inhalt der JSON-Datei. Danach die Datei löschen.
 2. Reiter **Variables**, **New repository variable**: `FIREBASE_PROJECT_ID` = Projekt-ID aus A.2.
 3. Weitere Variable: `TF_STATE_BUCKET` = Bucket-Name aus B.3.
+4. Nur wenn es in A.3 schon eine Web-App gab: Variable `FIREBASE_WEB_APP_ID` = App-ID aus A.3. Sonst legt die Pipeline eine neue Web-App an.
 
 ## E. Erster Lauf
 
-1. **Actions → Infrastruktur → Run workflow** auf `main`. Das legt Firebase, Web-App und die Site `mathe-spickzettel` an.
+1. **Actions → Infrastruktur → Run workflow** auf `main`. Das übernimmt das Firebase-Projekt und legt Web-App (falls nötig) und die Site `mathe-spickzettel` an.
 2. Ist die Site-ID schon vergeben, schlägt der Lauf fehl: dann in `firebase.json` und `infra/variables.tf` einen anderen Namen eintragen (per PR).
 3. Danach deployt jeder Push auf `main` nach https://mathe-spickzettel.web.app.
 
