@@ -20,6 +20,8 @@ jobs:
   tofu:
     name: OpenTofu plan/apply
     runs-on: ubuntu-latest
+    # PRs aus Forks bekommen keine Secrets: dann ohne Anmeldung nicht planen.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     defaults:
       run:
         working-directory: infra
