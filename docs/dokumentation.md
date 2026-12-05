@@ -29,9 +29,10 @@ Sterne, aktuelle Karte und Ansicht stehen im `localStorage` unter `mathe-spickze
 |---|---|---|
 | `ci.yml` | jeder PR, main | Typen, Tests, Architektur-Check, Build |
 | `deploy.yml` | PR | Vorschaukanal `pr-<Nummer>`, läuft nach 7 Tagen ab, Link als PR-Kommentar |
-| `deploy.yml` | main | Live auf der Standard-Site `https://<Projekt-ID>.web.app` |
+| `deploy.yml` | main | Live auf https://mathe-spickzettel.web.app |
 | `preview-cleanup.yml` | PR geschlossen | löscht den Vorschaukanal |
+| `infra.yml` | Änderungen in `infra/` | OpenTofu plan im PR, apply auf main |
 
-Benötigt: Secret `GCP_SA_KEY` und Variable `FIREBASE_PROJECT_ID` (siehe einrichtung.md).
+Benötigt: Secret `GCP_SA_KEY`, Variablen `FIREBASE_PROJECT_ID` und `TF_STATE_BUCKET`, optional `FIREBASE_WEB_APP_ID` (siehe einrichtung.md).
 
-Das Firebase-Projekt wurde einmal in der Konsole angelegt. Bewusst ohne OpenTofu: Für eine statische Mini-App ohne Nutzerdaten reicht der Hosting-Deploy (mit Esbjörn abgestimmt, 2026-12-05). Braucht die App später ein Backend, kommt Infrastruktur als Code dazu.
+Vorhandene Firebase-Ressourcen übernimmt `infra/imports.tf` per Import-Block, statt sie neu anzulegen.

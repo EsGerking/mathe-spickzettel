@@ -2,7 +2,7 @@
 
 **Brüche, Dezimalzahlen und Prozent in kleinen Lernkarten, für Kinder ab 10 Jahren, auch mit ADHS.** Ein Thema wählen, eine Karte nach der anderen: erst ein Bild, dann höchstens drei Schritte, ein Beispiel zum Aufdecken, ein Merksatz und eine Mini-Frage mit Stern. Nach vier Sternen kommt eine Bewegungspause. Die App läuft im Browser, lässt sich auf dem Handy installieren und funktioniert offline.
 
-Adresse: https://<Projekt-ID>.web.app (Standard-Site des Firebase-Projekts)
+Adresse: https://mathe-spickzettel.web.app
 
 ## Was drin ist
 
@@ -32,7 +32,7 @@ npm run dev
 npm run check
 ```
 
-`npm run check` prüft Typen, Tests und die Schichtgrenzen. Gebaut und deployt wird nur über die GitHub-Workflows.
+`npm run check` prüft Typen, Tests und die Schichtgrenzen. Gebaut, deployt und die Infrastruktur angewendet wird nur über die GitHub-Workflows.
 
 ## Dokumentation
 
@@ -40,4 +40,4 @@ npm run check
 - [Design](docs/design.md): Lernmethoden, Farben, Komponenten
 - [Gesamtdokumentation](docs/dokumentation.md): Aufbau, Inhalte pflegen, Deploy
 - [Richtlinien](docs/richtlinien.md): Arbeitsweise, PRs, Sicherheit
-- [Einrichtung](docs/einrichtung.md): Firebase-Schlüssel, Secret, Branch-Schutz
+- [Einrichtung](docs/einrichtung.md): Firebase, Secrets, Branch-Schutz
