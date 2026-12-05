@@ -1,6 +1,5 @@
 {
   "hosting": {
-    "site": "mathe-spickzettel",
     "public": "apps/web/dist",
     "ignore": ["firebase.json", "**/.*"],
     "rewrites": [{ "source": "**", "destination": "/index.html" }],

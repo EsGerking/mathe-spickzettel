@@ -30,12 +30,6 @@ for (const r of rules) {
   }
 }
 
-// Gleiche Werte an zwei Stellen: Hosting-Site in firebase.json und OpenTofu.
-const site = JSON.parse(readFileSync(join(root, 'firebase.json'), 'utf8')).hosting.site;
-const tf = readFileSync(join(root, 'infra/variables.tf'), 'utf8');
-const tfSite = tf.match(/variable "site_id"[\s\S]*?default\s*=\s*"([^"]+)"/)?.[1];
-if (site !== tfSite) errors.push(`Hosting-Site unterschiedlich: firebase.json "${site}", infra/variables.tf "${tfSite}".`);
-
 if (errors.length) {
   console.error('Architektur-Check fehlgeschlagen:\n' + errors.map((e) => ' - ' + e).join('\n'));
   process.exit(1);

@@ -25,7 +25,7 @@ Onion-Architektur · Moderne Web-Architektur (HTML5, REST, JSON) · Facade · Fe
 
 ## Dauerregeln
 
-- Infrastruktur als Code, nur über die Pipeline. Keine lokalen Befehle wie firebase, gcloud oder tofu.
+- Deploy nur über die Pipeline. Keine lokalen Befehle wie firebase, gcloud oder tofu. Kein OpenTofu für die Mini-App (abgestimmt); kommt ein Backend dazu, dann Infrastruktur als Code.
 - Jede Änderung als PR. Vor dem Merge Vorschau-URL nennen und fragen; nach Esbjörns Ja selbst mergen.
 - Bei jedem Merge docs/ aktualisieren.
 - Nicht umsetzbar, ungedeckte Annahme oder drohender Abbruch: anhalten, informieren, fragen.
